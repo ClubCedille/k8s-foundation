@@ -49,6 +49,12 @@ locally because `cluster-secret.yaml` registers the in-cluster server with
 - URL: `https://argocd.k8s-poc.etsmtl.club`
 - Initial admin password:
 
+> The Certificate uses the `letsencrypt-etsmtl` ClusterIssuer (Cloudflare
+> DNS-01). If the zone has hit its Cloudflare record quota, issuance stays
+> pending and the Gateway reports `Invalid CertificateRef`. external-dns also
+> rejects the k8s-poc Gateway addresses (`10.0.130.x`) as Cloudflare proxied
+> records; internal-only DNS or a non-proxied record is required.
+
 ```bash
 kubectl -n argocd get secret argocd-initial-admin-secret \
   -o jsonpath='{.data.password}' | base64 -d

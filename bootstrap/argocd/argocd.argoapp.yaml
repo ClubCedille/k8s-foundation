@@ -1,0 +1,40 @@
+# Self-management Application for the cluster's own Argo CD instance.
+#
+# Bootstrapped once with `kubectl apply`; afterwards the cluster's Argo CD
+# manages its own installation from this manifest.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-100"
+spec:
+  project: k8s-foundation
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  sources:
+    - repoURL: https://argoproj.github.io/argo-helm
+      chart: argo-cd
+      targetRevision: 9.7.1
+      helm:
+        releaseName: argocd
+        valueFiles:
+          - $values/bootstrap/argocd/values.yaml
+    - repoURL: https://github.com/ClubCedille/k8s-foundation.git
+      targetRevision: master
+      ref: values
+    - repoURL: https://github.com/ClubCedille/k8s-foundation.git
+      targetRevision: master
+      path: bootstrap/argocd
+      directory:
+        recurse: true
+        include: '{argocd.argoapp.yaml,manifests/*.yaml}'
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

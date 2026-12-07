@@ -1,0 +1,29 @@
+# Argo CD values for a self-managed k8s-foundation cluster (k8s-poc).
+#
+# Exposure is handled by a Cilium Gateway + cert-manager Certificate; Argo CD
+# itself serves plain HTTP behind the gateway, which terminates TLS.
+global:
+  domain: argocd.k8s-poc.etsmtl.club
+
+configs:
+  params:
+    server.insecure: true
+
+dex:
+  enabled: false
+
+server:
+  certificate:
+    enabled: true
+    domain: argocd.k8s-poc.etsmtl.club
+    issuer:
+      group: cert-manager.io
+      kind: ClusterIssuer
+      name: letsencrypt-etsmtl
+  httproute:
+    enabled: true
+    parentRefs:
+      - name: argocd-gateway
+        namespace: argocd
+    hostnames:
+      - argocd.k8s-poc.etsmtl.club

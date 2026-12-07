@@ -5,6 +5,12 @@
 global:
   domain: argocd.k8s-poc.etsmtl.club
 
+# CRDs are installed by the initial Helm bootstrap. Keep them out of the
+# self-management Application so a sync does not wait on CRD health.
+crds:
+  install: false
+  keep: true
+
 configs:
   params:
     server.insecure: true

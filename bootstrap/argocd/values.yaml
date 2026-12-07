@@ -29,7 +29,9 @@ server:
   httproute:
     enabled: true
     parentRefs:
-      - name: argocd-gateway
+      - group: gateway.networking.k8s.io
+        kind: Gateway
+        name: argocd-gateway
         namespace: argocd
     hostnames:
       - argocd.k8s-poc.etsmtl.club

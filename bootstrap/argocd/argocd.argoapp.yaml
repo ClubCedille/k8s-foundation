@@ -9,6 +9,7 @@ metadata:
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "-100"
+    argocd.argoproj.io/sync-options: Prune=false
 spec:
   project: k8s-foundation
   destination:
@@ -30,7 +31,7 @@ spec:
       path: bootstrap/argocd
       directory:
         recurse: true
-        include: '{argocd.argoapp.yaml,manifests/*.yaml}'
+        include: 'manifests/*.yaml'
   syncPolicy:
     automated:
       selfHeal: true

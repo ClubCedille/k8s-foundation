@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":dependencyDashboard", ":semanticCommits"],
+  "enabledManagers": [
+    "argocd",
+    "github-actions",
+    "helm-values",
+    "kubernetes",
+    "kustomize"
+  ],
+  "ignorePaths": ["**/charts/**"],
+  "packageRules": [
+    {
+      "description": "Group Helm chart bumps so one PR updates related charts",
+      "matchManagers": ["kustomize"],
+      "matchDepTypes": ["HelmChart"],
+      "groupName": "Helm chart versions"
+    },
+    {
+      "description": "Major updates need explicit approval from the dependency dashboard",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
